@@ -74,8 +74,8 @@ pub const Options = struct {
 
     pub fn valid(self: *const Options) bool {
         const std = @import("std");
-        inline for (@typeInfo(Tolerances).@"struct".fields) |field| {
-            const value = @field(self.tolerances, field.name);
+        inline for (@typeInfo(Tolerances).@"struct".field_names) |field_name| {
+            const value = @field(self.tolerances, field_name);
             if (!std.math.isFinite(value) or value <= 0) return false;
         }
         return std.math.isFinite(self.step_fraction) and self.step_fraction > 0 and self.step_fraction < 1 and

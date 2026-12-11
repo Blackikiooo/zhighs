@@ -324,7 +324,7 @@ test "minimum-degree orderings eliminate star fill and are valid permutations" {
     }) |ordering| {
         const map = try ordering(a, &g);
         defer a.free(map);
-        var seen = [_]bool{false} ** n;
+        var seen = @as([n]bool, @splat(false));
         for (map) |new| {
             try std.testing.expect(new < n and !seen[new]);
             seen[new] = true;

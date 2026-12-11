@@ -976,7 +976,7 @@ test "large crash identity uses sparse backend without Eta slab" {
     try factorization.factorizeIdentity(64);
     try std.testing.expectEqual(BackendKind.sparse_lu, factorization.backend_kind);
     try std.testing.expectEqual(@as(usize, 0), factorization.eta_values.len);
-    var rhs = [_]f64{1.0} ** 64;
+    var rhs = @as([64]f64, @splat(1.0));
     try factorization.solve(&rhs);
-    try std.testing.expectEqualSlices(f64, &[_]f64{1.0} ** 64, &rhs);
+    try std.testing.expectEqualSlices(f64, &@as([64]f64, @splat(1.0)), &rhs);
 }

@@ -433,7 +433,7 @@ test "small direct scalar segment threshold rejects matrix and structural edits"
     try std.testing.expect(isDirectScalarSegment(&scalar));
     const coefficient = [_]PendingChange{.{ .chg_coeff = .{ .constr_idx = 0, .var_idx = 0, .new_val = 1.0 } }};
     try std.testing.expect(!isDirectScalarSegment(&coefficient));
-    var large = [_]PendingChange{.{ .chg_obj = .{ .var_idx = 0, .obj = 1.0 } }} ** (small_direct_edit_threshold + 1);
+    var large = @as([small_direct_edit_threshold + 1]PendingChange, @splat(.{ .chg_obj = .{ .var_idx = 0, .obj = 1.0 } }));
     try std.testing.expect(!isDirectScalarSegment(&large));
 }
 

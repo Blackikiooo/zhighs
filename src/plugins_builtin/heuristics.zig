@@ -232,7 +232,7 @@ fn contextFor(
                 .col_upper = col_upper,
                 .row_lower = &.{},
                 .row_upper = &.{},
-                .matrix = matrix.CscView.initAssumeValid(0, num_cols, &([_]usize{0} ** (num_cols + 1)), &.{}, &.{}),
+                .matrix = matrix.CscView.initAssumeValid(0, num_cols, &@as([num_cols + 1]usize, @splat(0)), &.{}, &.{}),
                 .objective_sense = .minimize,
                 .objective_offset = 0.0,
             },

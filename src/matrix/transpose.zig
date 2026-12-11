@@ -377,7 +377,7 @@ test "transposeLean handles odd nnz" {
 }
 
 test "transposeLean handles empty matrix (zero nnz)" {
-    var starts = [_]usize{0} ** 4; // [0,0,0,0]
+    var starts = @as([4]usize, @splat(0)); // [0,0,0,0]
     var rows = [_]foundation.RowId{};
     var values = [_]f64{};
     const matrix = csc.CscMatrix.initBorrowedAssumeValid(2, 3, &starts, &rows, &values);

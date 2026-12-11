@@ -1046,7 +1046,7 @@ test "factor graph hyper sparse FTRAN BTRAN and adaptive dispatch match dense" {
     var output: [4]u32 = undefined;
     try lu.solve(&dense);
     const count = try lu.solveHyperSparse(&hyper, &[_]u32{1}, &output);
-    var rebuilt = [_]f64{0} ** 4;
+    var rebuilt = @as([4]f64, @splat(0));
     for (output[0..count]) |index| rebuilt[index] = hyper[index];
     try std.testing.expectEqualSlices(f64, &dense, &rebuilt);
 
@@ -1054,7 +1054,7 @@ test "factor graph hyper sparse FTRAN BTRAN and adaptive dispatch match dense" {
     hyper = dense;
     try lu.solveTranspose(&dense);
     const transpose_count = try lu.solveTransposeHyperSparse(&hyper, &[_]u32{2}, &output);
-    rebuilt = .{0} ** 4;
+    rebuilt = @splat(0);
     for (output[0..transpose_count]) |index| rebuilt[index] = hyper[index];
     try std.testing.expectEqualSlices(f64, &dense, &rebuilt);
     try std.testing.expectEqualSlices(f64, &dense, &hyper);
@@ -1095,10 +1095,10 @@ test "hyper sparse update FTRAN preserves the captured dense solution" {
     defer lu.deinit();
     try lu.factorize(basis);
 
-    var dense_rhs = [_]f64{0.0} ** n;
+    var dense_rhs = @as([n]f64, @splat(0.0));
     dense_rhs[0] = 3.0;
     try lu.solveForUpdate(&dense_rhs);
-    var indexed_rhs = [_]f64{-99.0} ** n;
+    var indexed_rhs = @as([n]f64, @splat(-99.0));
     indexed_rhs[0] = 3.0;
     try lu.solveForUpdateSparse(&indexed_rhs, &.{0});
     for (dense_rhs, indexed_rhs) |expected, actual|

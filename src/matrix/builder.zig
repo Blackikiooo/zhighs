@@ -367,7 +367,7 @@ test "randomized CSC multiply agrees with dense reference" {
 
     // Integer-valued samples keep this structural property test exact: any
     // mismatch points to indexing/canonicalization, not tolerance selection.
-    var dense = [_]f64{0.0} ** (row_count * col_count);
+    var dense = @as([row_count * col_count]f64, @splat(0.0));
     var builder = try MatrixBuilder.init(row_count, col_count);
     defer builder.deinit(std.testing.allocator);
     try builder.reserve(std.testing.allocator, 300);
@@ -386,7 +386,7 @@ test "randomized CSC multiply agrees with dense reference" {
     try matrix.validate();
 
     const x = [_]f64{ 1.0, -2.0, 3.0, 0.0, 4.0, -1.0, 2.0 };
-    var expected = [_]f64{0.0} ** row_count;
+    var expected = @as([row_count]f64, @splat(0.0));
     for (0..row_count) |row| {
         for (0..col_count) |col| expected[row] += dense[row * col_count + col] * x[col];
     }

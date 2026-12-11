@@ -171,9 +171,7 @@ pub fn build(b: *std.Build) void {
 
     run_cmd.step.dependOn(b.getInstallStep());
 
-    if (b.args) |args| {
-        run_cmd.addArgs(args);
-    }
+    run_cmd.addPassthruArgs();
 
     const mod_tests = b.addTest(.{
         .root_module = mod,
@@ -317,7 +315,7 @@ pub fn build(b: *std.Build) void {
     const build_simplex_end_to_end_step = b.step("build-simplex-end-to-end", "Build the MPS-to-simplex acceptance runner");
     build_simplex_end_to_end_step.dependOn(&install_simplex_end_to_end.step);
     const run_simplex_end_to_end = b.addRunArtifact(simplex_end_to_end);
-    if (b.args) |args| run_simplex_end_to_end.addArgs(args);
+    run_simplex_end_to_end.addPassthruArgs();
     const simplex_end_to_end_step = b.step("accept-simplex", "Run one end-to-end simplex acceptance model");
     simplex_end_to_end_step.dependOn(&run_simplex_end_to_end.step);
 
@@ -334,7 +332,7 @@ pub fn build(b: *std.Build) void {
     const build_solver_pipeline_step = b.step("build-solver-pipeline", "Build the full LP solver-pipeline acceptance runner");
     build_solver_pipeline_step.dependOn(&install_solver_pipeline.step);
     const run_solver_pipeline = b.addRunArtifact(solver_pipeline);
-    if (b.args) |args| run_solver_pipeline.addArgs(args);
+    run_solver_pipeline.addPassthruArgs();
     const solver_pipeline_step = b.step("accept-solver-pipeline", "Run one LP through presolve, simplex, and postsolve");
     solver_pipeline_step.dependOn(&run_solver_pipeline.step);
 
@@ -361,7 +359,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_sparse_basis_bench = b.addRunArtifact(sparse_basis_bench);
-    if (b.args) |args| run_sparse_basis_bench.addArgs(args);
+    run_sparse_basis_bench.addPassthruArgs();
     const sparse_basis_bench_step = b.step("bench-sparse-basis", "Benchmark retaining sparse basis assembly");
     sparse_basis_bench_step.dependOn(&run_sparse_basis_bench.step);
     const install_sparse_basis_bench = b.addInstallArtifact(sparse_basis_bench, .{});
@@ -379,7 +377,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_sparse_lu_bench = b.addRunArtifact(sparse_lu_bench);
-    if (b.args) |args| run_sparse_lu_bench.addArgs(args);
+    run_sparse_lu_bench.addPassthruArgs();
     const sparse_lu_bench_step = b.step("bench-sparse-lu", "Benchmark sparse INVERT and packed solves");
     sparse_lu_bench_step.dependOn(&run_sparse_lu_bench.step);
     const install_sparse_lu_bench = b.addInstallArtifact(sparse_lu_bench, .{});
@@ -397,7 +395,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_sparse_ft_bench = b.addRunArtifact(sparse_ft_bench);
-    if (b.args) |args| run_sparse_ft_bench.addArgs(args);
+    run_sparse_ft_bench.addPassthruArgs();
     const sparse_ft_bench_step = b.step("bench-sparse-ft", "Benchmark Forrest-Tomlin updates and updated solves");
     sparse_ft_bench_step.dependOn(&run_sparse_ft_bench.step);
     const install_sparse_ft_bench = b.addInstallArtifact(sparse_ft_bench, .{});
@@ -415,7 +413,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_sparse_lu_corpus = b.addRunArtifact(sparse_lu_corpus);
-    if (b.args) |args| run_sparse_lu_corpus.addArgs(args);
+    run_sparse_lu_corpus.addPassthruArgs();
     const sparse_lu_corpus_step = b.step("bench-sparse-lu-corpus", "Run deterministic sparse LU acceptance corpus");
     sparse_lu_corpus_step.dependOn(&run_sparse_lu_corpus.step);
 
@@ -430,7 +428,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_basis_file_bench = b.addRunArtifact(basis_file_bench);
-    if (b.args) |args| run_basis_file_bench.addArgs(args);
+    run_basis_file_bench.addPassthruArgs();
     const basis_file_bench_step = b.step("bench-basis-file", "Validate and benchmark an exported sparse basis");
     basis_file_bench_step.dependOn(&run_basis_file_bench.step);
 
@@ -445,7 +443,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_suitesparse_basis_bench = b.addRunArtifact(suitesparse_basis_bench);
-    if (b.args) |args| run_suitesparse_basis_bench.addArgs(args);
+    run_suitesparse_basis_bench.addPassthruArgs();
     const suitesparse_basis_bench_step = b.step("bench-suitesparse-basis", "Derive and validate a deterministic SuiteSparse basis");
     suitesparse_basis_bench_step.dependOn(&run_suitesparse_basis_bench.step);
 
@@ -460,7 +458,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_hyper_sparse_lu_bench = b.addRunArtifact(hyper_sparse_lu_bench);
-    if (b.args) |args| run_hyper_sparse_lu_bench.addArgs(args);
+    run_hyper_sparse_lu_bench.addPassthruArgs();
     const hyper_sparse_lu_bench_step = b.step("bench-hyper-sparse-lu", "Compare dense adaptive and reachable sparse solves");
     hyper_sparse_lu_bench_step.dependOn(&run_hyper_sparse_lu_bench.step);
 
@@ -510,7 +508,7 @@ pub fn build(b: *std.Build) void {
     const build_io_bench_step = b.step("build-io-bench", "Build the model I/O parser benchmark");
     build_io_bench_step.dependOn(&install_io_parser_bench.step);
     const run_io_parser_bench = b.addRunArtifact(io_parser_bench);
-    if (b.args) |args| run_io_parser_bench.addArgs(args);
+    run_io_parser_bench.addPassthruArgs();
     const io_bench_step = b.step("bench-io", "Benchmark model parsing and canonical construction");
     io_bench_step.dependOn(&run_io_parser_bench.step);
 
@@ -524,7 +522,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_mip_solver_bench = b.addRunArtifact(mip_solver_bench);
-    if (b.args) |args| run_mip_solver_bench.addArgs(args);
+    run_mip_solver_bench.addPassthruArgs();
     const mip_bench_step = b.step("bench-mip", "Benchmark end-to-end branch-and-bound solves");
     mip_bench_step.dependOn(&run_mip_solver_bench.step);
     const install_mip_solver_bench = b.addInstallArtifact(mip_solver_bench, .{});
@@ -541,7 +539,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
     const run_presolve_bench = b.addRunArtifact(presolve_bench);
-    if (b.args) |args| run_presolve_bench.addArgs(args);
+    run_presolve_bench.addPassthruArgs();
     const presolve_bench_step = b.step("bench-presolve", "Benchmark presolve rule ablation and reduction counts");
     presolve_bench_step.dependOn(&run_presolve_bench.step);
     const install_presolve_bench = b.addInstallArtifact(presolve_bench, .{});

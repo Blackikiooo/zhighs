@@ -51,9 +51,9 @@ fn fail(io_context: std.Io, comptime fmt: []const u8, args: anytype) noreturn {
 /// Known parameter names, mirrored from `api.params` so the CLI rejects
 /// typos instead of silently storing a no-op entry.
 const known_param_names = blk: {
-    const decls = @typeInfo(api.params).@"struct".decls;
-    var names: [decls.len][]const u8 = undefined;
-    for (decls, 0..) |decl, i| names[i] = @field(api.params, decl.name);
+    const decl_names = @typeInfo(api.params).@"struct".decl_names;
+    var names: [decl_names.len][]const u8 = undefined;
+    for (decl_names, 0..) |decl_name, i| names[i] = @field(api.params, decl_name);
     break :blk names;
 };
 

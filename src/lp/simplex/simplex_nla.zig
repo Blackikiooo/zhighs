@@ -203,7 +203,7 @@ test "sparse update FTRAN publishes support introduced by FT corrections" {
     try corrected.appendIndex(0);
     try nla.ftranForUpdate(&corrected);
     const support = corrected.activeIndices().?;
-    var marked = [_]bool{false} ** n;
+    var marked = @as([n]bool, @splat(false));
     for (support) |row| marked[row] = true;
     for (corrected.values, 0..) |value, row| {
         if (value != 0.0) try std.testing.expect(marked[row]);

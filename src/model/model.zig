@@ -1757,7 +1757,7 @@ test "Model coefficient batches match a dense last-write-wins oracle" {
     }
     try model.updateModel();
 
-    var expected = [_]f64{0.0} ** (num_rows * num_cols);
+    var expected = @as([num_rows * num_cols]f64, @splat(0.0));
     for (0..num_cols) |col| expected[col * num_rows + col % num_rows] = 1.0;
 
     var prng = std.Random.DefaultPrng.init(0xc0ef_f1c1_e17d_2026);
